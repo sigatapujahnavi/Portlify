@@ -1,12 +1,18 @@
 
 import express from 'express';
 import cors from 'cors';
-
+import authRoutes from './routes/auth.routes.js';
+import resumeRoutes from './routes/resume.routes.js';
 const app = express();
 
 // Global middleware
 app.use(cors());
 app.use(express.json());
+
+
+//routes
+app.use('/api/auth', authRoutes);
+app.use('/api/resume', resumeRoutes);
 
 // Health check API
 app.get('/api/health', (req, res) => {
