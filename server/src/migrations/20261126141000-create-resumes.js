@@ -39,7 +39,7 @@ export async function up(queryInterface, Sequelize) {
     },
     updated_at: {
       type: Sequelize.DATE,
-      allowNull: false,
+      allowNull: false,actual
     },
   });
 }

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { uploadResumeController } from '../controllers/resume.controller.js';
+import { uploadResumeController , getResumeController} from '../controllers/resume.controller.js';
 import { authenticateUser } from '../middlewares/auth.middleware.js';
 import {
   uploadResume,
@@ -15,5 +15,7 @@ router.post(
   validatePdfSignature,
   uploadResumeController
 );
+
+router.get('/me', authenticateUser, getResumeController);
 
 export default router;
