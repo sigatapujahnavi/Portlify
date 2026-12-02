@@ -10,13 +10,23 @@ import {
 } from '../repositories/portfolio.repository.js';
 import { generatePortfolioWithAI } from './portfolio-ai.service.js';
 
+const SUPPORTED_TEMPLATES = ['modern', 'minimal', 'creative'];
+
 export const generatePortfolioService = async (userId, templateKey) => {
   if (!userId) {
     throw new Error('Authenticated user is required');
   }
 
+  
+
   if (!templateKey) {
     throw new Error('Template selection is required');
+  }
+
+  if (!SUPPORTED_TEMPLATES.includes(templateKey)) {
+    const error = new Error('Invalid portfolio template selected');
+    error.statusCode = 400;
+    throw error;
   }
 
   const resume = await findResumeByUserId(userId);
@@ -124,16 +134,14 @@ export const updatePortfolioService = async (
     throw error;
   }
 
-  if (
-    filteredData.template_key !== undefined &&
-    (typeof filteredData.template_key !== 'string' ||
-      !filteredData.template_key.trim() ||
-      filteredData.template_key.length > 100)
-  ) {
-    const error = new Error('Invalid template key');
-    error.statusCode = 400;
-    throw error;
-  }
+ if (
+  filteredData.template_key !== undefined &&
+  !SUPPORTED_TEMPLATES.includes(filteredData.template_key)
+) {
+  const error = new Error('Invalid template key');
+  error.statusCode = 400;
+  throw error;
+}
 
   if (
     filteredData.portfolio_data !== undefined &&
