@@ -17,6 +17,9 @@ import DashboardPage from "./features/dashboard/pages/DashboardPage";
 import TemplateSelectionPage from "./features/templates/TemplateSelectionPage";
 import PortfolioPreviewPage from "./features/portfolio/pages/PortfolioPreviewPage";
 
+
+import MyPortfoliosPage from "./features/portfolio/pages/MyPortfoliosPage";
+
 function App() {
   return (
     <BrowserRouter>
@@ -39,6 +42,7 @@ function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/templates" element={<TemplateSelectionPage />} />
             <Route path="/dashboard/portfolio/:portfolioId" element={<PortfolioPreviewPage />} />
+            <Route path="/dashboard/portfolios" element={<MyPortfoliosPage />} />
           </Route>
         </Route>
           

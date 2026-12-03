@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getPortfolioById } from "../../../services/portfolio.api";
-import PortfolioTemplateRenderer from "../../../../src/features/portfolio/components/PortfolioTemplateRenderer";
+import PortfolioTemplateRenderer from "../components/PortfolioTemplateRenderer";
 
 function PortfolioPreviewPage() {
   const { portfolioId } = useParams();
@@ -29,23 +29,9 @@ function PortfolioPreviewPage() {
     fetchPortfolio();
   }, [portfolioId]);
 
-  if (loading) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="text-sm font-medium text-slate-500">
-          Loading portfolio...
-        </p>
-      </div>
-    );
-  }
+  if (loading) return <p>Loading portfolio...</p>;
 
-  if (error) {
-    return (
-      <div className="p-8 text-center">
-        <p className="text-red-500">{error}</p>
-      </div>
-    );
-  }
+  if (error) return <p className="text-red-500">{error}</p>;
 
   if (!portfolio) return null;
 

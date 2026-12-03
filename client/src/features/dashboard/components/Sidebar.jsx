@@ -1,4 +1,4 @@
-
+//Portlify/client/src/features/dashboard/components/Sidebar.jsx
 import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -11,7 +11,7 @@ import {
 const menuItems = [
   { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
   { name: "My Resume", path: "/resume", icon: FileText },
-  { name: "My Portfolio", path: "/portfolio", icon: BriefcaseBusiness },
+ { name: "My Portfolios", path: "/dashboard/portfolios", icon: BriefcaseBusiness },
   { name: "Templates", path: "/templates", icon: Palette },
   { name: "Settings", path: "/settings", icon: Settings },
 ];

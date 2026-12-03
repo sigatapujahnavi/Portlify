@@ -1,3 +1,4 @@
+//Portlify/client/src/features/portfolio/components/PortfolioTemplateRenderer.jsx
 import ModernTemplate from "./ModernTemplate";
 import MinimalTemplate from "../../templates/components/MinimalTemplate";
 import CreativeTemplate from "../../templates/components/CreativeTemplate";

@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Button from "../../../components/ui/Button";
 import { useRef, useState,useEffect } from "react";
 import { uploadResume,getMyResume } from "../../../services/resume.api";
+import { getMyPortfolios } from "../../../services/portfolio.api";
 
 function DashboardPage() {
   const navigate = useNavigate();
@@ -13,6 +14,7 @@ function DashboardPage() {
   const [uploading, setUploading] = useState(false);
   const [uploadMessage, setUploadMessage] = useState("");
   const [uploadError, setUploadError] = useState("");
+  const [portfolioCount, setPortfolioCount] = useState(0);
   const [resumeCount, setResumeCount] = useState(0);
 
 const handleResumeUpload = async (event) => {
@@ -68,6 +70,20 @@ useEffect(() => {
   };
 
   fetchResume();
+}, []);
+useEffect(() => {
+  const fetchPortfolios = async () => {
+    try {
+      const response = await getMyPortfolios();
+      const portfolios = response.data || [];
+
+      setPortfolioCount(portfolios.length);
+    } catch (error) {
+      console.error("Failed to fetch portfolios:", error);
+    }
+  };
+
+  fetchPortfolios();
 }, []);
 
   return (
@@ -178,7 +194,9 @@ useEffect(() => {
                 Created Portfolios
               </span>
             </div>
-            <p className="mt-4 text-3xl font-bold text-portlify-text">0</p>
+            <p className="mt-4 text-3xl font-bold text-portlify-text">
+             {portfolioCount}
+            </p>
           </div>
         </div>
       </section>

@@ -1,24 +1,61 @@
+
 import { useState } from "react";
-import {useNavigate} from "react-router-dom";
-import { generatePortfolio } from "../../../src/services/portfolio.api";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import {
+  generatePortfolio,
+  updatePortfolio,
+} from "../../services/portfolio.api";
 import Button from "../../components/ui/Button";
+
+const templates = [
+  {
+    key: "modern",
+    name: "Modern",
+    description: "A clean and professional portfolio design.",
+  },
+  {
+    key: "minimal",
+    name: "Minimal",
+    description: "A simple and elegant portfolio design.",
+  },
+  {
+    key: "creative",
+    name: "Creative",
+    description: "A colorful and expressive portfolio design.",
+  },
+];
 
 function TemplateSelectionPage() {
   const navigate = useNavigate();
-  const [generating, setGenerating] = useState(false);
+  const [searchParams] = useSearchParams();
+
+  const portfolioId = searchParams.get("portfolioId");
+  const isEditMode = Boolean(portfolioId);
+
+  const [selectedTemplate, setSelectedTemplate] = useState("modern");
+  const [processing, setProcessing] = useState(false);
   const [error, setError] = useState("");
 
-  const handleGenerate = async () => {
+  const handleSubmit = async () => {
     try {
-      setGenerating(true);
+      setProcessing(true);
       setError("");
 
-      const response = await generatePortfolio("modern");
+      let response;
+
+      if (isEditMode) {
+        response = await updatePortfolio(portfolioId, {
+          template_key: selectedTemplate,
+        });
+      } else {
+        response = await generatePortfolio(selectedTemplate);
+      }
+
       navigate(`/dashboard/portfolio/${response.data.id}`);
     } catch (error) {
-      setError(error.message || "Failed to generate portfolio.");
+      setError(error.message || "Failed to process portfolio.");
     } finally {
-      setGenerating(false);
+      setProcessing(false);
     }
   };
 
@@ -26,34 +63,51 @@ function TemplateSelectionPage() {
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold text-portlify-text">
-          Choose Your Template
+          {isEditMode ? "Edit Portfolio Template" : "Choose Your Template"}
         </h2>
+
         <p className="mt-2 text-portlify-muted">
           Select a design for your professional portfolio.
         </p>
       </div>
 
-      <div className="max-w-sm rounded-2xl border border-portlify-border bg-white p-6">
-        <h3 className="text-lg font-semibold text-portlify-text">
-          Modern
-        </h3>
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {templates.map((template) => (
+          <div
+            key={template.key}
+            onClick={() => setSelectedTemplate(template.key)}
+            className={`cursor-pointer rounded-2xl border bg-white p-6 transition ${
+              selectedTemplate === template.key
+                ? "border-teal-500 ring-2 ring-teal-100"
+                : "border-portlify-border hover:border-teal-300"
+            }`}
+          >
+            <h3 className="text-lg font-semibold text-portlify-text">
+              {template.name}
+            </h3>
 
-        <p className="mt-2 text-sm text-portlify-muted">
-          A clean and professional portfolio design.
-        </p>
+            <p className="mt-2 text-sm text-portlify-muted">
+              {template.description}
+            </p>
 
-        <Button
-          onClick={handleGenerate}
-          disabled={generating}
-          className="mt-5"
-        >
-          {generating ? "Generating..." : "Generate Portfolio"}
-        </Button>
-
-        {error && (
-          <p className="mt-3 text-sm text-red-500">{error}</p>
-        )}
+            <p className="mt-4 text-sm font-medium text-teal-700">
+              {selectedTemplate === template.key ? "Selected" : "Select Template"}
+            </p>
+          </div>
+        ))}
       </div>
+
+      <div>
+        <Button onClick={handleSubmit} disabled={processing}>
+          {processing
+            ? "Please wait..."
+            : isEditMode
+              ? "Update Portfolio"
+              : "Generate Portfolio"}
+        </Button>
+      </div>
+
+      {error && <p className="text-sm text-red-500">{error}</p>}
     </div>
   );
 }
