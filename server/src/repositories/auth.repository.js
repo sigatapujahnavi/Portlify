@@ -1,3 +1,4 @@
+//portlify/server/src/repositories/auth.repository.js
 import { User, EmailVerification,PasswordReset } from '../models/index.js';
 import sequelize from '../config/database.js';
 

@@ -1,29 +1,14 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+
 import {
   generatePortfolio,
   updatePortfolio,
 } from "../../services/portfolio.api";
-import Button from "../../components/ui/Button";
 
-const templates = [
-  {
-    key: "modern",
-    name: "Modern",
-    description: "A clean and professional portfolio design.",
-  },
-  {
-    key: "minimal",
-    name: "Minimal",
-    description: "A simple and elegant portfolio design.",
-  },
-  {
-    key: "creative",
-    name: "Creative",
-    description: "A colorful and expressive portfolio design.",
-  },
-];
+import { getTemplates } from "../../services/template.api";
+import Button from "../../components/ui/Button";
 
 function TemplateSelectionPage() {
   const navigate = useNavigate();
@@ -32,9 +17,30 @@ function TemplateSelectionPage() {
   const portfolioId = searchParams.get("portfolioId");
   const isEditMode = Boolean(portfolioId);
 
+  const [templates, setTemplates] = useState([]);
   const [selectedTemplate, setSelectedTemplate] = useState("modern");
   const [processing, setProcessing] = useState(false);
+  const [loadingTemplates, setLoadingTemplates] = useState(true);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchTemplates = async () => {
+      try {
+        setLoadingTemplates(true);
+        setError("");
+
+        const response = await getTemplates();
+
+        setTemplates(response.data || []);
+      } catch (error) {
+        setError(error.message || "Failed to load templates.");
+      } finally {
+        setLoadingTemplates(false);
+      }
+    };
+
+    fetchTemplates();
+  }, []);
 
   const handleSubmit = async () => {
     try {
@@ -71,34 +77,54 @@ function TemplateSelectionPage() {
         </p>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {templates.map((template) => (
-          <div
-            key={template.key}
-            onClick={() => setSelectedTemplate(template.key)}
-            className={`cursor-pointer rounded-2xl border bg-white p-6 transition ${
-              selectedTemplate === template.key
-                ? "border-teal-500 ring-2 ring-teal-100"
-                : "border-portlify-border hover:border-teal-300"
-            }`}
-          >
-            <h3 className="text-lg font-semibold text-portlify-text">
-              {template.name}
-            </h3>
+      {loadingTemplates ? (
+        <p className="text-portlify-muted">
+          Loading templates...
+        </p>
+      ) : templates.length === 0 ? (
+        <p className="text-portlify-muted">
+          No templates are currently available.
+        </p>
+      ) : (
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {templates.map((template) => (
+            <div
+              key={template.key}
+              onClick={() => setSelectedTemplate(template.key)}
+              className={`cursor-pointer rounded-2xl border bg-white p-6 transition ${
+                selectedTemplate === template.key
+                  ? "border-teal-500 ring-2 ring-teal-100"
+                  : "border-portlify-border hover:border-teal-300"
+              }`}
+            >
+              <h3 className="text-lg font-semibold text-portlify-text">
+                {template.name}
+              </h3>
 
-            <p className="mt-2 text-sm text-portlify-muted">
-              {template.description}
-            </p>
+              <p className="mt-2 text-sm text-portlify-muted">
+                {template.description}
+              </p>
 
-            <p className="mt-4 text-sm font-medium text-teal-700">
-              {selectedTemplate === template.key ? "Selected" : "Select Template"}
-            </p>
-          </div>
-        ))}
-      </div>
+              <p className="mt-4 text-sm font-medium text-teal-700">
+                {selectedTemplate === template.key
+                  ? "Selected"
+                  : "Select Template"}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div>
-        <Button onClick={handleSubmit} disabled={processing}>
+        <Button
+          onClick={handleSubmit}
+          disabled={
+            processing ||
+            loadingTemplates ||
+            templates.length === 0 ||
+            !templates.some((template) => template.key === selectedTemplate)
+          }
+        >
           {processing
             ? "Please wait..."
             : isEditMode
@@ -107,7 +133,9 @@ function TemplateSelectionPage() {
         </Button>
       </div>
 
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && (
+        <p className="text-sm text-red-500">{error}</p>
+      )}
     </div>
   );
 }

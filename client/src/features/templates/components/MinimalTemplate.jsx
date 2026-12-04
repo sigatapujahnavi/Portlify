@@ -1,3 +1,4 @@
+//Portlify/client/src/features/templates/components/MinimalTemplate.jsx
 import PortfolioSection from "../../portfolio/components/PortfolioSection";
 import MinimalPortfolioList from "./MinimalPortfolioList";
 

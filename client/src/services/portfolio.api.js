@@ -1,4 +1,4 @@
-import { get, post, put, remove } from "./api";
+import { get, post, put, remove,getBlob } from "./api";
 import API_ENDPOINTS from "./apiEndpoints";
 
 export const generatePortfolio = (templateKey) =>
@@ -17,3 +17,6 @@ export const updatePortfolio = (portfolioId, data) =>
 
 export const deletePortfolio = (portfolioId) =>
   remove(API_ENDPOINTS.PORTFOLIO.DELETE(portfolioId));
+
+export const downloadPortfolio = (portfolioId) =>
+  getBlob(API_ENDPOINTS.PORTFOLIO.DOWNLOAD(portfolioId));

@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
+import { User } from '../models/index.js';
 
-export const authenticateUser = (req, res, next) => {
+export const authenticateUser = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
@@ -15,9 +16,21 @@ export const authenticateUser = (req, res, next) => {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
+    const user = await User.findByPk(decoded.id, {
+      attributes: ['id', 'email', 'role'],
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: 'User account not found',
+      });
+    }
+
     req.user = {
-      id: decoded.id,
-      email: decoded.email,
+      id: user.id,
+      email: user.email,
+      role: user.role,
     };
 
     next();

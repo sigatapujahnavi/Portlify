@@ -4,6 +4,7 @@ import PasswordReset from './PasswordReset.js';
 import Resume from './Resume.js';
 import Portfolio from './Portfolio.js';
 import PortfolioGeneration from './PortfolioGeneration.js';
+import Template from './Template.js';
 
 //Model relationships
 
@@ -79,5 +80,6 @@ export {
     PasswordReset,
     Resume,
     Portfolio,
-    PortfolioGeneration
+    PortfolioGeneration,
+    Template
 };

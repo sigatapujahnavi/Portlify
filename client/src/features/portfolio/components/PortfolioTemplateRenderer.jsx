@@ -1,24 +1,12 @@
-//Portlify/client/src/features/portfolio/components/PortfolioTemplateRenderer.jsx
-import ModernTemplate from "./ModernTemplate";
-import MinimalTemplate from "../../templates/components/MinimalTemplate";
-import CreativeTemplate from "../../templates/components/CreativeTemplate";
+import templateRegistry from "../templates/templateRegistry";
 
 function PortfolioTemplateRenderer({ portfolio }) {
   const templateKey = portfolio?.template_key || "modern";
 
-  switch (templateKey) {
-    case "modern":
-      return <ModernTemplate portfolio={portfolio} />;
+  const SelectedTemplate =
+    templateRegistry[templateKey] || templateRegistry.modern;
 
-    case "minimal":
-      return <MinimalTemplate portfolio={portfolio} />;
-
-    case "creative":
-      return <CreativeTemplate portfolio={portfolio} />;
-
-    default:
-      return <ModernTemplate portfolio={portfolio} />;
-  }
+  return <SelectedTemplate portfolio={portfolio} />;
 }
 
 export default PortfolioTemplateRenderer;

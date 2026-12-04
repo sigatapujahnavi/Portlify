@@ -1,10 +1,12 @@
-
+//Portlify/client/src/features/portfolio/pages/MyPortfoliosPage.jsx
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   getMyPortfolios,
   deletePortfolio,
+  downloadPortfolio
 } from "../../../services/portfolio.api";
+
 
 function MyPortfoliosPage() {
   const navigate = useNavigate();
@@ -54,6 +56,28 @@ function MyPortfoliosPage() {
     }
   };
 
+  const handleDownload = async (portfolio) => {
+  try {
+    setError("");
+
+    const response = await downloadPortfolio(portfolio.id);
+
+    const url = window.URL.createObjectURL(response.blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = `portlify-${portfolio.id}.zip`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    window.URL.revokeObjectURL(url);
+  } catch (error) {
+    setError(error.message || "Failed to download portfolio.");
+  }
+};
+
   if (loading) return <p>Loading portfolios...</p>;
 
   return (
@@ -92,6 +116,14 @@ function MyPortfoliosPage() {
               </p>
 
               <div className="mt-4 flex gap-3">
+
+                <button
+                  onClick={() => handleDownload(portfolio)}
+                    className="rounded-lg border border-cyan-200 px-4 py-2 text-sm font-medium text-cyan-700 hover:bg-cyan-50"
+                >
+                  Download ZIP
+                </button>
+                
                 <button
                   onClick={() =>
                     navigate(`/dashboard/portfolio/${portfolio.id}`)

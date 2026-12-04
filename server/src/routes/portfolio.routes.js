@@ -5,7 +5,8 @@ import { generatePortfolioController,
     getMyPortfoliosController,
     getPortfolioByIdController,
     updatePortfolioController,
-    deletePortfolioController
+    deletePortfolioController,
+    downloadPortfolioController
 } from '../controllers/portfolio.controller.js';
 
 const router = Router();
@@ -17,6 +18,11 @@ router.post(
 );
 
 router.get('/me', authenticateUser, getMyPortfoliosController);
+router.get(
+  '/:portfolioId/download',
+  authenticateUser,
+  downloadPortfolioController
+);
 router.get('/:portfolioId', authenticateUser, getPortfolioByIdController);
 router.put('/:portfolioId', authenticateUser, updatePortfolioController);
 router.delete(
@@ -24,4 +30,6 @@ router.delete(
   authenticateUser,
   deletePortfolioController
 );
+
+
 export default router;

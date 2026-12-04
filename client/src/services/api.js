@@ -1,4 +1,4 @@
-
+//Portlify/client/src/services/api.js
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 
@@ -45,3 +45,26 @@ export const patch = (endpoint, body, options) =>
 
 export const remove = (endpoint, options) =>
   request("DELETE", endpoint, null, options);
+
+
+
+export const getBlob = async (endpoint) => {
+  const token = localStorage.getItem("token");
+
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    method: "GET",
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || "Download failed");
+  }
+
+  return {
+    blob: await response.blob(),
+    contentDisposition: response.headers.get("Content-Disposition"),
+  };
+};

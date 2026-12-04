@@ -6,6 +6,8 @@ import {
  } from '../services/portfolio.service.js';
 import { findPortfoliosByUserId,findPortfolioByIdAndUser } from '../repositories/portfolio.repository.js';
 
+import { generatePortfolioDownload } from '../services/portfolio-export.service.js';
+
 export const generatePortfolioController = async (req, res) => {
   try {
     const { template_key } = req.body;
@@ -112,6 +114,40 @@ export const deletePortfolioController = async (req, res) => {
     return res.status(error.statusCode || 500).json({
       success: false,
       message: error.message || 'Failed to delete portfolio',
+    });
+  }
+};
+
+export const downloadPortfolioController = async (req, res) => {
+  try {
+    const { portfolioId } = req.params;
+
+    const { buffer, filename } = await generatePortfolioDownload(
+      req.user.id,
+      portfolioId
+    );
+
+    res.setHeader(
+      'Content-Type',
+      'application/zip'
+    );
+
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename="${filename}"`
+    );
+
+    res.setHeader(
+      'Content-Length',
+      buffer.length
+    );
+
+    return res.status(200).send(buffer);
+
+  } catch (error) {
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.message || 'Failed to download portfolio',
     });
   }
 };

@@ -1,4 +1,4 @@
-
+//Portlify/client/src/features/templates/components/MinimalPortfolioList.jsx
 function formatLabel(value) {
   return value
     .replace(/_/g, " ")

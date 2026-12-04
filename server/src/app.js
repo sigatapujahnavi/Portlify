@@ -5,6 +5,7 @@ import cors from 'cors';
 import authRoutes from './routes/auth.routes.js';
 import resumeRoutes from './routes/resume.routes.js';
 import portfolioRoutes from './routes/portfolio.routes.js';
+import templateRoutes from './routes/template.routes.js';
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/resume', resumeRoutes);
 app.use('/api/portfolio', portfolioRoutes);
+app.use('/api/templates', templateRoutes);
 
 // Health check API
 app.get('/api/health', (req, res) => {

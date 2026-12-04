@@ -19,6 +19,11 @@ const API_ENDPOINTS = {
     GET_BY_ID: (portfolioId) => `/portfolio/${portfolioId}`,
     UPDATE: (portfolioId) => `/portfolio/${portfolioId}`,
     DELETE: (portfolioId) => `/portfolio/${portfolioId}`,
+    DOWNLOAD: (portfolioId) => `/portfolio/${portfolioId}/download`,
+  },
+
+    TEMPLATE: {
+    GET_ALL: "/templates",
   },
 };
 
